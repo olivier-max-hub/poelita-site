@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poelita · Préviens-moi au lancement</title>
+<meta name="description" content="Poelita, l'appli qui te propose des recettes avec ce que tu as déjà. Inscris-toi pour être prévenu du lancement.">
+<link rel="icon" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="haut"><a href="./"><img class="logo" src="images/logo.svg" alt="Poelita"></a></header>
+
+  <main>
+    <section class="carte">
+      <div class="hero">
+        <div>
+          <h1>Qu'est-ce qu'on mange ce soir ? Poelita a la réponse.</h1>
+          <p class="date">Lancement prévu en février 2027, gratuit, sur Android et sur le web.</p>
+        </div>
+        <img src="images/pouce.webp" alt="La mascotte Poelita lève le pouce">
+      </div>
+      <ul class="atouts">
+        <li>🥕 Dis ce que tu as, au micro 🎤 ou en scannant 📷 : Poelita te montre ce que tu peux cuisiner.</li>
+        <li>📖 Plus de 500 recettes, de saison et faciles.</li>
+        <li>🛒 La liste de courses se remplit toute seule avec ce qui manque.</li>
+        <li>👩‍🍳 Louise ou Gabriel te guident pas à pas, à voix haute.</li>
+      </ul>
+
+      <h2>Préviens-moi au lancement</h2>
+      <form id="inscription" novalidate>
+        <label class="champ" for="email">Ton adresse e-mail</label>
+        <input id="email" name="EMAIL" type="email" autocomplete="email" required maxlength="200" placeholder="prenom@exemple.fr">
+        <label class="case"><input type="checkbox" name="OPT_IN" value="1" id="newsletter">
+          <span>J'accepte aussi de recevoir la lettre d'information de Poelita (nouveautés, recettes de saison), au maximum une fois par mois. Je peux me désinscrire à tout moment.</span></label>
+        <input class="piege" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="fr">
+        <button type="submit">Préviens-moi</button>
+        <div id="retour" role="status" aria-live="polite"></div>
+        <p class="note">Ton adresse sert seulement à t'annoncer le lancement de Poelita et, si tu as coché la case, à t'envoyer la lettre d'information. Elle n'est jamais vendue ni partagée. Tu reçois d'abord un e-mail pour confirmer ton inscription. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <nav><a href="mentions-legales.html">Mentions légales</a><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@poelita.com">contact@poelita.com</a></nav>
+    © 2026 Poelita
+  </footer>
+</div>
+<script>
+/* Adresse du formulaire Brevo (Formulaires › ton formulaire › Partager › code HTML : attribut action="…").
+   Tant qu'elle est vide, le formulaire indique que les inscriptions ouvrent bientôt. */
+var BREVO_ACTION = "";
+(function () {
+  var f = document.getElementById("inscription"), r = document.getElementById("retour"), b = f.querySelector("button");
+  function dire(t, ko) { r.innerHTML = '<div class="msg' + (ko ? ' ko' : '') + '">' + t + '</div>'; }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var m = f.EMAIL.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { dire("! Vérifie ton adresse e-mail.", true); f.EMAIL.focus(); return; }
+    if (f.email_address_check.value) return;
+    if (!BREVO_ACTION) { dire("! Les inscriptions ouvrent dans quelques jours. Reviens bientôt !", true); return; }
+    b.disabled = true;
+    fetch(BREVO_ACTION, { method: "POST", mode: "no-cors", body: new FormData(f) })
+      .then(function () { dire("✔ Merci ! Regarde ta boîte mail (et les courriers indésirables) : clique sur le lien pour confirmer ton inscription."); f.reset(); })
+      .catch(function () { dire("! L'envoi n'a pas marché. Vérifie ta connexion et réessaie.", true); })
+      .then(function () { b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
